@@ -1,3 +1,4 @@
+import logging
 import sys
 from argparse import ArgumentParser
 from pathlib import Path
@@ -7,14 +8,17 @@ from .utils import format_greeting, get_call_count
 
 
 def main() -> None:
-    parser = ArgumentParser(description="Greeting CLI with persistent counter")
+    config = Config()
+    logging.getLogger().setLevel(getattr(logging, config.log_level))
+    
+    parser = ArgumentParser(description="Greeting CLI with logging")
     parser.add_argument("name", nargs="?", default=None)
     parser.add_argument("--uppercase", action="store_true")
     parser.add_argument("--no-colors", action="store_true")
     parser.add_argument("--stats", action="store_true")
     args = parser.parse_args()
     
-    config = Config()
+    logging.info("CLI started")
     use_colors = config.enable_colors and not args.no_colors
     show_stats = args.stats or config.show_stats_default
     
@@ -25,6 +29,8 @@ def main() -> None:
     print(greeting)
     if show_stats:
         print(f"Total calls: {call_count} (counter: {config.counter_file})")
+    
+    logging.info("CLI finished")
 
 
 if __name__ == "__main__":
