@@ -3,6 +3,8 @@ import sys
 from argparse import ArgumentParser
 from pathlib import Path
 
+__version__ = "0.2.0"
+
 from .config import Config
 from .utils import format_greeting, get_call_count
 
@@ -17,7 +19,11 @@ def main() -> None:
         parser.add_argument("--uppercase", action="store_true")
         parser.add_argument("--no-colors", action="store_true")
         parser.add_argument("--stats", action="store_true")
+        parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
         args = parser.parse_args()
+        
+        if args.version:
+            return
         
         logging.info("CLI started")
         use_colors = config.enable_colors and not args.no_colors
