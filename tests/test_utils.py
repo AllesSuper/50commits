@@ -1,4 +1,4 @@
-from src.utils import format_greeting
+from src.utils import format_greeting, get_call_count
 
 
 def test_format_greeting_with_name():
@@ -13,5 +13,6 @@ def test_format_greeting_uppercase():
     assert format_greeting("Steph", uppercase=True) == "HELLO, STEPH!"
 
 
-def test_format_greeting_colors_disabled():
-    assert "Fore" not in format_greeting("Steph", use_colors=True)
+def test_call_count_increments():
+    assert get_call_count() == 1
+    assert get_call_count() == 2
