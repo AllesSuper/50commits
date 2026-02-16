@@ -1,4 +1,5 @@
-def format_greeting(name: str) -> str:
+def format_greeting(name: str, uppercase: bool = False) -> str:
     if not name:
         name = "World"
-    return f"Hello, {name}!"
+    greeting = f"Hello, {name}!"
+    return greeting.upper() if uppercase else greeting
