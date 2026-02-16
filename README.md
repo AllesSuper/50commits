@@ -1,14 +1,10 @@
-## Verwendung
+# 50commits
+
+Ein kleines Python-CLI mit Begrüßungsfunktion und Features.
+
+## Installation
 
 ```bash
-# Einfache Begrüßung
-python -m src.main
-
-# Mit Name
-python -m src.main Alice
-
-# Großbuchstaben
-python -m src.main Alice --uppercase
-
-# Kombiniert
-python -m src.main Steph --uppercase
+python -m venv .venv
+.\.venv\Scripts\activate
+pip install colorama
