@@ -1,15 +1,21 @@
-# 50commits CLI
+# 50commits CLI 🎉 **v0.2.0** (50 Commits erreicht!)
 
-Erweiterte Python-CLI mit allen Features.
+Robuste, erweiterte Python-CLI mit allen Features.
 
 ## 🚀 Features
-- 🎨 Farbige Ausgabe  
-- 📊 Persistenter Call-Counter
-- 📝 Vollständiges Logging-System
-- ⚙️ Umfassende Konfiguration
+✅ **Input-Validation** & Sanitization  
+✅ **Persistenter Counter** (JSON)  
+✅ **Farbige Ausgabe** (colorama)  
+✅ **Logging-System** (konfigurierbar)  
+✅ **Vollständige Tests** (unit + integration)  
+✅ **Pre-commit Hooks** bereit  
+✅ **Makefile** für Devs  
 
-## 🛠 Installation
+## 🛠 Quickstart
 ```bash
-python -m venv .venv
-.\.venv\Scripts\activate
-pip install colorama pytest
+git clone <repo>
+cd 50commits
+python -m venv .venv && .\.venv\Scripts\activate
+pip install -r requirements.txt
+make test    # ✅ Alle Tests green
+make run     # Hello, World!
