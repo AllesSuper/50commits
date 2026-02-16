@@ -1,10 +1,9 @@
-# 50commits
+# 50commits CLI
 
-Python-CLI mit Begrüßung, Farben und Call-Counter.
+Erweiterte Python-CLI mit persistentem Counter.
 
 ## Installation
-
 ```bash
 python -m venv .venv
 .\.venv\Scripts\activate
-pip install colorama
+pip install colorama pytest
