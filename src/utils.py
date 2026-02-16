@@ -1,5 +1,6 @@
 from typing import Optional
 import json
+import logging
 import os
 from pathlib import Path
 
@@ -9,6 +10,10 @@ try:
 except ImportError:
     COLORS_AVAILABLE = False
     Fore = Style = lambda x: ""
+
+
+logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
+logger = logging.getLogger(__name__)
 
 
 def format_greeting(name: str, uppercase: bool = False, use_colors: bool = False) -> str:
@@ -23,21 +28,23 @@ def format_greeting(name: str, uppercase: bool = False, use_colors: bool = False
     if use_colors and COLORS_AVAILABLE:
         greeting = f"{Fore.CYAN}{greeting}{Style.RESET_ALL}"
     
+    logger.info(f"Generated greeting for '{name}' (uppercase={uppercase}, colors={use_colors})")
     return greeting
 
 
 def get_call_count() -> int:
     """Get persistent call count from file."""
-    counter_file = Path("counter.json")
-    if counter_file.exists():
-        with open(counter_file, "r") as f:
+    config = Path("counter.json")
+    if config.exists():
+        with open(config, "r") as f:
             data = json.load(f)
             count = data.get("count", 0)
     else:
         count = 0
     
     count += 1
-    with open(counter_file, "w") as f:
+    with open(config, "w") as f:
         json.dump({"count": count}, f)
     
+    logger.debug(f"Counter updated to {count}")
     return count
