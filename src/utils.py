@@ -11,13 +11,22 @@ except ImportError:
     COLORS_AVAILABLE = False
     Fore = Style = lambda x: ""
 
-
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(message)s")
 logger = logging.getLogger(__name__)
 
 
 def validate_name(name: str) -> str:
-    """Validate and sanitize name input."""
+    """Validate and sanitize name input.
+
+    Args:
+        name: Input name string
+        
+    Raises:
+        ValueError: If name is too long or contains invalid chars
+        
+    Returns:
+        Sanitized name string
+    """
     if len(name) > 50:
         raise ValueError("Name too long (max 50 chars)")
     if not name.replace(" ", "").replace("-", "").isalnum():
@@ -26,7 +35,7 @@ def validate_name(name: str) -> str:
 
 
 def format_greeting(name: str, uppercase: bool = False, use_colors: bool = False) -> str:
-    """Format greeting message with optional styling."""
+    """Format greeting message with styling options."""
     try:
         name = validate_name(name)
     except ValueError as e:
@@ -45,7 +54,7 @@ def format_greeting(name: str, uppercase: bool = False, use_colors: bool = False
 
 
 def get_call_count(counter_file: str = "counter.json") -> int:
-    """Get persistent call count from file."""
+    """Get persistent call count from JSON file."""
     config = Path(counter_file)
     if config.exists():
         try:
