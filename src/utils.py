@@ -16,9 +16,21 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(levelname)s - %(
 logger = logging.getLogger(__name__)
 
 
+def validate_name(name: str) -> str:
+    """Validate and sanitize name input."""
+    if len(name) > 50:
+        raise ValueError("Name too long (max 50 chars)")
+    if not name.replace(" ", "").replace("-", "").isalnum():
+        raise ValueError("Name contains invalid characters")
+    return name.strip()
+
+
 def format_greeting(name: str, uppercase: bool = False, use_colors: bool = False) -> str:
     """Format greeting message with optional styling."""
-    if not name:
+    try:
+        name = validate_name(name)
+    except ValueError as e:
+        logger.error(f"Validation failed: {e}")
         name = "World"
     
     greeting = f"Hello, {name}!"
@@ -32,19 +44,26 @@ def format_greeting(name: str, uppercase: bool = False, use_colors: bool = False
     return greeting
 
 
-def get_call_count() -> int:
+def get_call_count(counter_file: str = "counter.json") -> int:
     """Get persistent call count from file."""
-    config = Path("counter.json")
+    config = Path(counter_file)
     if config.exists():
-        with open(config, "r") as f:
-            data = json.load(f)
-            count = data.get("count", 0)
+        try:
+            with open(config, "r") as f:
+                data = json.load(f)
+                count = data.get("count", 0)
+        except (json.JSONDecodeError, KeyError) as e:
+            logger.warning(f"Invalid counter file, resetting: {e}")
+            count = 0
     else:
         count = 0
     
     count += 1
-    with open(config, "w") as f:
-        json.dump({"count": count}, f)
+    try:
+        with open(config, "w") as f:
+            json.dump({"count": count}, f)
+    except IOError as e:
+        logger.error(f"Failed to write counter: {e}")
     
     logger.debug(f"Counter updated to {count}")
     return count
