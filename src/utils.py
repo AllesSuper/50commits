@@ -1,4 +1,5 @@
 from typing import Optional
+import time
 
 try:
     from colorama import Fore, Style
@@ -21,3 +22,11 @@ def format_greeting(name: str, uppercase: bool = False, use_colors: bool = False
         greeting = f"{Fore.CYAN}{greeting}{Style.RESET_ALL}"
     
     return greeting
+
+
+def get_call_count() -> int:
+    """Get current call count (simplified counter)."""
+    if not hasattr(get_call_count, "count"):
+        get_call_count.count = 0
+    get_call_count.count += 1
+    return get_call_count.count
