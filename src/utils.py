@@ -1,5 +1,7 @@
 from typing import Optional
-import time
+import json
+import os
+from pathlib import Path
 
 try:
     from colorama import Fore, Style
@@ -25,8 +27,17 @@ def format_greeting(name: str, uppercase: bool = False, use_colors: bool = False
 
 
 def get_call_count() -> int:
-    """Get current call count (simplified counter)."""
-    if not hasattr(get_call_count, "count"):
-        get_call_count.count = 0
-    get_call_count.count += 1
-    return get_call_count.count
+    """Get persistent call count from file."""
+    counter_file = Path("counter.json")
+    if counter_file.exists():
+        with open(counter_file, "r") as f:
+            data = json.load(f)
+            count = data.get("count", 0)
+    else:
+        count = 0
+    
+    count += 1
+    with open(counter_file, "w") as f:
+        json.dump({"count": count}, f)
+    
+    return count
