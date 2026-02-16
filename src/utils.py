@@ -16,17 +16,7 @@ logger = logging.getLogger(__name__)
 
 
 def validate_name(name: str) -> str:
-    """Validate and sanitize name input.
-
-    Args:
-        name: Input name string
-        
-    Raises:
-        ValueError: If name is too long or contains invalid chars
-        
-    Returns:
-        Sanitized name string
-    """
+    """Validate and sanitize name input."""
     if len(name) > 50:
         raise ValueError("Name too long (max 50 chars)")
     if not name.replace(" ", "").replace("-", "").isalnum():
@@ -49,30 +39,30 @@ def format_greeting(name: str, uppercase: bool = False, use_colors: bool = False
     if use_colors and COLORS_AVAILABLE:
         greeting = f"{Fore.CYAN}{greeting}{Style.RESET_ALL}"
     
-    logger.info(f"Generated greeting for '{name}' (uppercase={uppercase}, colors={use_colors})")
+    logger.info(f"Generated greeting for '{name}'")
     return greeting
 
 
 def get_call_count(counter_file: str = "counter.json") -> int:
     """Get persistent call count from JSON file."""
-    config = Path(counter_file)
-    if config.exists():
+    counter_path = Path(counter_file)
+    if counter_path.exists():
         try:
-            with open(config, "r") as f:
+            with open(counter_path, "r") as f:
                 data = json.load(f)
                 count = data.get("count", 0)
-        except (json.JSONDecodeError, KeyError) as e:
-            logger.warning(f"Invalid counter file, resetting: {e}")
+        except (json.JSONDecodeError, KeyError):
+            logger.warning("Invalid counter file, resetting")
             count = 0
     else:
         count = 0
     
     count += 1
     try:
-        with open(config, "w") as f:
+        with open(counter_path, "w") as f:
             json.dump({"count": count}, f)
+        logger.debug(f"Counter updated to {count}")
     except IOError as e:
         logger.error(f"Failed to write counter: {e}")
     
-    logger.debug(f"Counter updated to {count}")
     return count
