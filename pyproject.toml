@@ -1,0 +1,18 @@
+[project]
+name = "fast-50-commits"
+version = "0.1.0"
+description = "Kleines Übungsprojekt für viele sinnvolle Git-Commits"
+readme = "README.md"
+requires-python = ">=3.11"
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+]
+
+[tool.black]
+line-length = 88
+target-version = ["py311"]
+
+[tool.isort]
+profile = "black"
