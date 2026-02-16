@@ -1,6 +1,6 @@
 # 50commits
 
-Ein kleines Python-CLI mit Begrüßungsfunktion und Features.
+Python-CLI mit Begrüßung, Farben und Call-Counter.
 
 ## Installation
 
